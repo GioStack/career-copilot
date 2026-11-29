@@ -5,6 +5,14 @@ set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 default:
     @just --list
 
+# Set up the project on a new machine: .env, database, backend and frontend packages.
+setup: env-file up web-install
+
+# Create backend/.env from .env.example if it does not exist yet.
+[private]
+env-file:
+    {{ if path_exists(justfile_directory() / "backend" / ".env") == "true" { "echo backend/.env already exists" } else { "cp backend/.env.example backend/.env" } }}
+
 # Start the database and apply the migrations.
 [working-directory('backend')]
 up: db

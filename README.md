@@ -40,7 +40,7 @@ Solid boxes work today. Dashed boxes are next.
 | Database migrations (Alembic), checked in CI | |
 | 100+ tests on a separate test database | |
 | CI on every pull request for backend and frontend (GitHub Actions) | |
-| One command to start or check everything (`just`) | |
+| One command to set up, start or check everything (`just`) | |
 
 ## Key decisions
 
@@ -74,16 +74,20 @@ I started with SQLite for zero setup, then moved to PostgreSQL once the AI plans
 
 ## Run it locally
 
-Requires Docker, [uv](https://docs.astral.sh/uv/), [just](https://just.systems/) (`uv tool install rust-just`) and Node.js 26 (version in `frontend/.nvmrc`).
+Requires Docker (running), [uv](https://docs.astral.sh/uv/), [just](https://just.systems/) (`uv tool install rust-just`) and Node.js 26 (version in `frontend/.nvmrc`).
 
 ```bash
-cp backend/.env.example backend/.env    # then set your own password, and an LLM if you want one
-just up             # start PostgreSQL and apply the migrations
+just setup          # first time: create backend/.env, start PostgreSQL, apply the migrations, install the frontend packages
 just dev            # run the API; docs at http://127.0.0.1:8000/docs
-just check          # lint, format and test the backend
-
-just web-install    # install the frontend packages exactly as locked
 just web            # run the frontend at http://localhost:5173 (needs just dev for /api)
+```
+
+To use your own database password, edit `backend/.env` before the first `just setup`. An LLM key can be added at any time.
+
+Before a commit:
+
+```bash
+just check          # lint, format and test the backend
 just web-check      # lint, format and build the frontend
 ```
 
