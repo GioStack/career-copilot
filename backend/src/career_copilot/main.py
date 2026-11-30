@@ -1,4 +1,5 @@
 from fastapi import APIRouter, FastAPI
+from fastapi.routing import APIRoute
 
 from career_copilot.vault.achievements.router import router as achievements_router
 from career_copilot.vault.education.router import router as education_router
@@ -24,5 +25,10 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-app = FastAPI(title="Career Copilot")
+def use_function_name(route: APIRoute) -> str:
+    """Name each operation in the OpenAPI schema after its function, e.g. create_education."""
+    return route.name
+
+
+app = FastAPI(title="Career Copilot", generate_unique_id_function=use_function_name)
 app.include_router(api_router)
