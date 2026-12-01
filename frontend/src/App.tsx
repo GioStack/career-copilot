@@ -1,29 +1,22 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { health } from "./client";
 
-type ApiStatus = "checking" | "ok" | "error";
-
 export default function App() {
-  const [status, setStatus] = useState<ApiStatus>("checking");
-
-  useEffect(() => {
-    async function checkApi() {
-      try {
-        const { response } = await health();
-        setStatus(response?.ok ? "ok" : "error");
-      } catch {
-        setStatus("error");
-      }
-    }
-    checkApi();
-  }, []);
+  const { isPending, isError } = useQuery({
+    queryKey: ["health"],
+    queryFn: async () => {
+      const { data } = await health({ throwOnError: true });
+      return data;
+    },
+    retry: false,
+  });
 
   return (
     <main>
       <h1>Career Copilot</h1>
-      {status === "checking" && <p>Checking the API...</p>}
-      {status === "ok" && <p>API: ok</p>}
-      {status === "error" && <p>API: unreachable. Is just dev running?</p>}
+      {isPending && <p>Checking the API...</p>}
+      {isError && <p>API: unreachable. Is just dev running?</p>}
+      {!isPending && !isError && <p>API: ok</p>}
     </main>
   );
 }
