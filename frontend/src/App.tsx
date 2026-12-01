@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { health } from "./client";
 
 type ApiStatus = "checking" | "ok" | "error";
 
@@ -8,8 +9,8 @@ export default function App() {
   useEffect(() => {
     async function checkApi() {
       try {
-        const response = await fetch("/api/health");
-        setStatus(response.ok ? "ok" : "error");
+        const { response } = await health();
+        setStatus(response?.ok ? "ok" : "error");
       } catch {
         setStatus("error");
       }

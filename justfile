@@ -55,6 +55,11 @@ web-check:
     npm run lint
     npm run build
 
+# Generate the API client from the backend's OpenAPI schema; needs just dev running.
+[working-directory('frontend')]
+web-generate:
+    npm run generate
+
 # Start the database and wait until it is healthy.
 [private]
 db:
