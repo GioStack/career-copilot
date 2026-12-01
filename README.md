@@ -36,7 +36,8 @@ Solid boxes work today. Dashed boxes are next.
 | Career Vault API: profile, skills, experience, achievements, languages, projects, education | Vault pages in the frontend |
 | LLM connection for any supported provider (Pydantic AI) | CV upload that fills the vault |
 | React frontend set up (Vite, TypeScript), API under `/api` behind a proxy | **Tailoring engine**: CV, summary, cover letter |
-| Input validation (Pydantic) | Interview preparation |
+| Typed API client generated from the OpenAPI schema (Hey API) | Interview preparation |
+| Input validation (Pydantic) | |
 | Database migrations (Alembic), checked in CI | |
 | 100+ tests on a separate test database | |
 | CI on every pull request for backend and frontend (GitHub Actions) | |
@@ -52,8 +53,9 @@ Solid boxes work today. Dashed boxes are next.
 | **UUID ids** | Data can move between machines without id clashes | Harder to read while debugging |
 | **Tests through the API** | Tests check what the client actually receives | Slower than testing schemas directly |
 | **Pydantic AI for the LLM** | Any supported provider with one set of settings; answers are checked against schemas | Larger install; a major-version upgrade is expected |
-| **React + Vite single-page app** | FastAPI is already the server; the API types will be generated from its schema | Node.js is needed next to Python |
+| **React + Vite single-page app** | FastAPI is already the server; the API types are generated from its schema | Node.js is needed next to Python |
 | **API under `/api` behind a proxy** | The browser sees one origin, so no CORS; page URLs and API URLs never clash | Production needs a reverse proxy |
+| **API client generated with Hey API** | One source of truth (the Pydantic schemas); API changes show up as type errors | TypeScript 6 instead of 7 until Hey API supports it |
 
 Every decision is explained in [`docs/adr/`](docs/adr/).
 
@@ -61,7 +63,7 @@ Every decision is explained in [`docs/adr/`](docs/adr/).
 
 ```mermaid
 flowchart LR
-    A["SQLite<br/>skills API"] --> B["Profile &<br/>experience"] --> C["CI with<br/>GitHub Actions"] --> D["PostgreSQL<br/>in Docker"] --> E["Alembic<br/>migrations"] --> F["Achievements,<br/>languages, projects"] --> G["Education"] --> H["LLM connection<br/>(Pydantic AI)"] --> I["React frontend<br/>+ /api proxy"]
+    A["SQLite<br/>skills API"] --> B["Profile &<br/>experience"] --> C["CI with<br/>GitHub Actions"] --> D["PostgreSQL<br/>in Docker"] --> E["Alembic<br/>migrations"] --> F["Achievements,<br/>languages, projects"] --> G["Education"] --> H["LLM connection<br/>(Pydantic AI)"] --> I["React frontend<br/>+ /api proxy"] --> K["Generated<br/>API client"]
 ```
 
 I started with SQLite for zero setup, then moved to PostgreSQL once the AI plans needed vector search ([ADR 0014](docs/adr/0014-use-postgresql-in-docker.md)).
@@ -84,6 +86,12 @@ just web            # run the frontend at http://localhost:5173 (needs just dev 
 
 To use your own database password, edit `backend/.env` before the first `just setup`. An LLM key can be added at any time.
 
+After an API change, with `just dev` running:
+
+```bash
+just web-generate   # regenerate the API client in frontend/src/client
+```
+
 Before a commit:
 
 ```bash
@@ -99,4 +107,4 @@ How tests are written: [`docs/testing.md`](docs/testing.md)
 
 Python 3.12 · FastAPI · Pydantic v2 · SQLAlchemy 2 · PostgreSQL · Pydantic AI · Docker Compose · uv · just · pytest · ruff · GitHub Actions
 
-React · TypeScript · Vite · Biome · npm
+React · TypeScript · Vite · Hey API · Biome · npm
