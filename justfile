@@ -48,12 +48,18 @@ web-install:
 web:
     npm run dev
 
-# Fix, format, check and build the frontend.
+# Fix, format, check, test and build the frontend.
 [working-directory('frontend')]
 web-check:
     npm run format
     npm run lint
+    npm test
     npm run build
+
+# Run the frontend tests.
+[working-directory('frontend')]
+web-test:
+    npm test
 
 # Generate the API client from the backend's OpenAPI schema; needs just dev running.
 [working-directory('frontend')]
