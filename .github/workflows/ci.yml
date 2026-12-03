@@ -84,6 +84,9 @@ jobs:
 
         - name: Lint and check formatting
           run: npx biome ci .
-
+          
+        - name: Run tests
+          run: npm test
+        
         - name: Check types and build
           run: npm run build
