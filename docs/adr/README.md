@@ -28,3 +28,4 @@ ADRs are not edited after they are accepted; a new ADR refines or replaces an ol
 | [0020](0020-build-the-frontend-with-react-and-vite.md) | Build the frontend with React and Vite | Accepted, refined by 0021 and 0022 |
 | [0021](0021-serve-the-api-under-api-behind-a-proxy.md) | Serve the API under /api behind a proxy | Accepted |
 | [0022](0022-generate-the-api-client-with-hey-api-on-typescript-6.md) | Generate the API client with Hey API on TypeScript 6 | Accepted |
+| [0023](0023-organize-the-frontend-by-feature.md) | Organize the frontend by feature | Accepted |
