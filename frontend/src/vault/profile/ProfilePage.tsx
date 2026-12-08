@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import { getProfile, type ProfileRead } from "../../client";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import type { FormEvent } from "react";
+import { getProfile, type Profile, type ProfileRead, putProfile } from "../../client";
 
 export default function ProfilePage() {
   const { data, isPending, isError } = useQuery({
@@ -15,6 +16,13 @@ export default function ProfilePage() {
       return data;
     },
     retry: false,
+  });
+
+  const save = useMutation({
+    mutationFn: async (profile: Profile) => {
+      const { data } = await putProfile({ body: profile, throwOnError: true });
+      return data;
+    },
   });
 
   return (
@@ -37,7 +45,7 @@ export default function ProfilePage() {
             No profile yet
           </p>
         )}
-        {data !== undefined && <ProfileForm profile={data} />}
+        {data !== undefined && <ProfileForm profile={data} onSave={save.mutate} />}
       </section>
     </main>
   );
@@ -62,13 +70,43 @@ function ProfileSkeleton() {
   );
 }
 
+// Turns the form into the body of PUT /api/profile.
+// Empty optional fields become null, because the backend expects null, not "".
+function readForm(form: HTMLFormElement): Profile {
+  const values = new FormData(form);
+  const required = (name: string) => String(values.get(name) ?? "");
+  const optional = (name: string) => {
+    const value = String(values.get(name) ?? "");
+    return value === "" ? null : value;
+  };
+
+  return {
+    full_name: required("full_name"),
+    headline: required("headline"),
+    email: required("email"),
+    phone: optional("phone"),
+    location: optional("location"),
+    birth_date: optional("birth_date"),
+    about: optional("about"),
+    linkedin_url: optional("linkedin_url"),
+    github_url: optional("github_url"),
+    portfolio_url: optional("portfolio_url"),
+  };
+}
+
 type ProfileFormProps = {
   profile: ProfileRead | null;
+  onSave: (profile: Profile) => void;
 };
 
-function ProfileForm({ profile }: ProfileFormProps) {
+function ProfileForm({ profile, onSave }: ProfileFormProps) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    onSave(readForm(event.currentTarget));
+  }
+
   return (
-    <form aria-label="Profile" className="mt-6 grid grid-cols-2 gap-4">
+    <form aria-label="Profile" onSubmit={handleSubmit} className="mt-6 grid grid-cols-2 gap-4">
       <Field label="Full name" name="full_name" value={profile?.full_name} />
       <Field label="Headline" name="headline" value={profile?.headline} />
       <Field label="Email" name="email" type="email" value={profile?.email} />
@@ -90,6 +128,14 @@ function ProfileForm({ profile }: ProfileFormProps) {
       <Field label="LinkedIn URL" name="linkedin_url" type="url" value={profile?.linkedin_url} />
       <Field label="GitHub URL" name="github_url" type="url" value={profile?.github_url} />
       <Field label="Portfolio URL" name="portfolio_url" type="url" value={profile?.portfolio_url} />
+      <div className="col-span-2 flex justify-end">
+        <button
+          type="submit"
+          className="h-10 rounded-lg bg-ink px-4 text-sm font-semibold text-white"
+        >
+          Save changes
+        </button>
+      </div>
     </form>
   );
 }
