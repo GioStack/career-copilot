@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { SubmitEvent } from "react";
 import { getProfile, type Profile, type ProfileRead, putProfile } from "../../client";
 
@@ -18,10 +18,15 @@ export default function ProfilePage() {
     retry: false,
   });
 
+  const queryClient = useQueryClient();
+
   const save = useMutation({
     mutationFn: async (profile: Profile) => {
       const { data } = await putProfile({ body: profile, throwOnError: true });
       return data;
+    },
+    onSuccess: (saved) => {
+      queryClient.setQueryData(["profile"], saved);
     },
   });
 
@@ -43,6 +48,11 @@ export default function ProfilePage() {
         {data === null && (
           <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent">
             No profile yet
+          </p>
+        )}
+        {save.isSuccess && (
+          <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent">
+            Saved just now
           </p>
         )}
         {data !== undefined && <ProfileForm profile={data} onSave={save.mutate} />}

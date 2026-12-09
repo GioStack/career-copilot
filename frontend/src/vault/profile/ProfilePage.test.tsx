@@ -9,6 +9,7 @@ vi.mock("../../client");
 
 const LOADING = "Loading your profile...";
 const EMPTY = "No profile yet";
+const SAVED = "Saved just now";
 const ERROR = "Could not load your profile.";
 
 const PROFILE: ProfileRead = {
@@ -163,6 +164,22 @@ describe("ProfilePage", () => {
           throwOnError: true,
         }),
       );
+    });
+
+    it("shows that the profile was saved", async () => {
+      mockNoProfile();
+      vi.mocked(putProfile).mockResolvedValue({ data: SAVED_PROFILE, error: undefined });
+      const user = userEvent.setup();
+
+      renderProfilePage();
+
+      await user.type(await screen.findByLabelText("Full name"), "Example Person");
+      await user.type(screen.getByLabelText("Headline"), "Backend Developer");
+      await user.type(screen.getByLabelText("Email"), "person@example.com");
+      await user.click(screen.getByRole("button", { name: "Save changes" }));
+
+      expect(await screen.findByText(SAVED)).toBeInTheDocument();
+      expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
     });
   });
 });
