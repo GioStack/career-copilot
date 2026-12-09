@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { getProfile, type Profile, type ProfileRead, putProfile } from "../../client";
 
 export default function ProfilePage() {
@@ -100,7 +100,7 @@ type ProfileFormProps = {
 };
 
 function ProfileForm({ profile, onSave }: ProfileFormProps) {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     onSave(readForm(event.currentTarget));
   }
