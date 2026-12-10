@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { getProfile, type ProfileRead, putProfile } from "../../client";
@@ -52,11 +52,13 @@ function mockNoProfile() {
 }
 
 function renderProfilePage() {
+  const queryClient = new QueryClient();
   render(
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={queryClient}>
       <ProfilePage />
     </QueryClientProvider>,
   );
+  return queryClient;
 }
 
 describe("ProfilePage", () => {
@@ -131,6 +133,27 @@ describe("ProfilePage", () => {
       expect(screen.queryByText(LOADING)).not.toBeInTheDocument();
       expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
       expect(screen.queryByRole("form", { name: "Profile" })).not.toBeInTheDocument();
+    });
+
+    it("keeps the form when reloading the profile fails", async () => {
+      vi.mocked(getProfile)
+        .mockResolvedValueOnce({ data: PROFILE, error: undefined })
+        .mockResolvedValueOnce({
+          data: undefined,
+          error: { detail: "Internal Error" },
+          response: new Response(null, { status: 500 }),
+        });
+
+      const queryClient = renderProfilePage();
+      await screen.findByRole("form", { name: "Profile" });
+
+      // Like coming back to the tab while the backend is stopped.
+      await queryClient.refetchQueries({ queryKey: ["profile"] });
+      // Give React a moment to show the result of the failed reload.
+      await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+
+      expect(screen.getByRole("form", { name: "Profile" })).toBeInTheDocument();
+      expect(screen.queryByText(ERROR)).not.toBeInTheDocument();
     });
   });
 

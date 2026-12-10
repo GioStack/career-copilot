@@ -40,7 +40,7 @@ export default function ProfilePage() {
             <ProfileSkeleton />
           </>
         )}
-        {isError && (
+        {isError && data === undefined && (
           <p className="mt-4 rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error">
             Could not load your profile.
           </p>
