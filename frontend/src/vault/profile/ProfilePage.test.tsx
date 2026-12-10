@@ -11,6 +11,7 @@ const LOADING = "Loading your profile...";
 const EMPTY = "No profile yet";
 const SAVED = "Saved just now";
 const ERROR = "Could not load your profile.";
+const SAVE_ERROR = "Could not save your profile.";
 
 const PROFILE: ProfileRead = {
   id: "00000000-0000-0000-0000-000000000001",
@@ -193,6 +194,18 @@ describe("ProfilePage", () => {
       await waitFor(() =>
         expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled(),
       );
+    });
+
+    it("shows an error when saving fails", async () => {
+      mockNoProfile();
+      vi.mocked(putProfile).mockRejectedValue(new Error("Unprocessable Entity"));
+
+      renderProfilePage();
+
+      const user = userEvent.setup();
+      await user.click(await screen.findByRole("button", { name: "Save changes" }));
+      expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
+      expect(screen.queryByText(SAVED)).not.toBeInTheDocument();
     });
   });
 });

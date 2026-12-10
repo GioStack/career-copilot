@@ -55,6 +55,11 @@ export default function ProfilePage() {
             Saved just now
           </p>
         )}
+        {save.isError && (
+          <p className="mt-4 rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error">
+            Could not save your profile.
+          </p>
+        )}
         {data !== undefined && (
           <ProfileForm profile={data} onSave={save.mutate} isSaving={save.isPending} />
         )}
