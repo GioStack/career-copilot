@@ -150,9 +150,9 @@ function ProfileForm({ profile, onSave, isSaving }: ProfileFormProps) {
         <button
           type="submit"
           disabled={isSaving}
-          className="h-10 rounded-lg bg-ink px-4 text-sm font-semibold text-white"
+          className="h-10 rounded-lg bg-ink px-4 text-sm font-semibold text-white disabled:opacity-50"
         >
-          Save changes
+          {isSaving ? "Saving..." : "Save changes"}
         </button>
       </div>
     </form>

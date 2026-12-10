@@ -191,9 +191,7 @@ describe("ProfilePage", () => {
       renderProfilePage();
       await user.click(await screen.findByRole("button", { name: "Save changes" }));
 
-      await waitFor(() =>
-        expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled(),
-      );
+      await waitFor(() => expect(screen.getByRole("button", { name: "Saving..." })).toBeDisabled());
     });
 
     it("shows an error when saving fails", async () => {
