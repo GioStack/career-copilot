@@ -48,4 +48,12 @@ describe("App", () => {
     expect(screen.queryByText(CHECKING)).not.toBeInTheDocument();
     expect(screen.queryByText(OK)).not.toBeInTheDocument();
   });
+
+  it("shows the sidebar", () => {
+    vi.mocked(health).mockReturnValue(new Promise<never>(() => {}));
+
+    renderApp();
+
+    expect(screen.getByRole("navigation", { name: "Vault" })).toBeInTheDocument();
+  });
 });
