@@ -181,5 +181,18 @@ describe("ProfilePage", () => {
       expect(await screen.findByText(SAVED)).toBeInTheDocument();
       expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
     });
+
+    it("disables the save button while saving", async () => {
+      mockNoProfile();
+      vi.mocked(putProfile).mockReturnValue(new Promise<never>(() => {}));
+
+      const user = userEvent.setup();
+      renderProfilePage();
+      await user.click(await screen.findByRole("button", { name: "Save changes" }));
+
+      await waitFor(() =>
+        expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled(),
+      );
+    });
   });
 });

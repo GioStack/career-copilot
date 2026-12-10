@@ -55,7 +55,9 @@ export default function ProfilePage() {
             Saved just now
           </p>
         )}
-        {data !== undefined && <ProfileForm profile={data} onSave={save.mutate} />}
+        {data !== undefined && (
+          <ProfileForm profile={data} onSave={save.mutate} isSaving={save.isPending} />
+        )}
       </section>
     </main>
   );
@@ -107,9 +109,10 @@ function readForm(form: HTMLFormElement): Profile {
 type ProfileFormProps = {
   profile: ProfileRead | null;
   onSave: (profile: Profile) => void;
+  isSaving: boolean;
 };
 
-function ProfileForm({ profile, onSave }: ProfileFormProps) {
+function ProfileForm({ profile, onSave, isSaving }: ProfileFormProps) {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     onSave(readForm(event.currentTarget));
@@ -141,6 +144,7 @@ function ProfileForm({ profile, onSave }: ProfileFormProps) {
       <div className="col-span-2 flex justify-end">
         <button
           type="submit"
+          disabled={isSaving}
           className="h-10 rounded-lg bg-ink px-4 text-sm font-semibold text-white"
         >
           Save changes
