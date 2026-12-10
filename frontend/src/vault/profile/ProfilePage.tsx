@@ -1,5 +1,5 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
-import type { FormEvent } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { SubmitEvent } from "react";
 import { getProfile, type Profile, type ProfileRead, putProfile } from "../../client";
 
 export default function ProfilePage() {
@@ -18,10 +18,15 @@ export default function ProfilePage() {
     retry: false,
   });
 
+  const queryClient = useQueryClient();
+
   const save = useMutation({
     mutationFn: async (profile: Profile) => {
       const { data } = await putProfile({ body: profile, throwOnError: true });
       return data;
+    },
+    onSuccess: (saved) => {
+      queryClient.setQueryData(["profile"], saved);
     },
   });
 
@@ -45,7 +50,19 @@ export default function ProfilePage() {
             No profile yet
           </p>
         )}
-        {data !== undefined && <ProfileForm profile={data} onSave={save.mutate} />}
+        {save.isSuccess && (
+          <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent">
+            Saved just now
+          </p>
+        )}
+        {save.isError && (
+          <p className="mt-4 rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error">
+            Could not save your profile.
+          </p>
+        )}
+        {data !== undefined && (
+          <ProfileForm profile={data} onSave={save.mutate} isSaving={save.isPending} />
+        )}
       </section>
     </main>
   );
@@ -97,10 +114,11 @@ function readForm(form: HTMLFormElement): Profile {
 type ProfileFormProps = {
   profile: ProfileRead | null;
   onSave: (profile: Profile) => void;
+  isSaving: boolean;
 };
 
-function ProfileForm({ profile, onSave }: ProfileFormProps) {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+function ProfileForm({ profile, onSave, isSaving }: ProfileFormProps) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     onSave(readForm(event.currentTarget));
   }
@@ -131,9 +149,10 @@ function ProfileForm({ profile, onSave }: ProfileFormProps) {
       <div className="col-span-2 flex justify-end">
         <button
           type="submit"
-          className="h-10 rounded-lg bg-ink px-4 text-sm font-semibold text-white"
+          disabled={isSaving}
+          className="h-10 rounded-lg bg-ink px-4 text-sm font-semibold text-white disabled:opacity-50"
         >
-          Save changes
+          {isSaving ? "Saving..." : "Save changes"}
         </button>
       </div>
     </form>

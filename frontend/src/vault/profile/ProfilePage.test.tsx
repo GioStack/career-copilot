@@ -9,7 +9,9 @@ vi.mock("../../client");
 
 const LOADING = "Loading your profile...";
 const EMPTY = "No profile yet";
+const SAVED = "Saved just now";
 const ERROR = "Could not load your profile.";
+const SAVE_ERROR = "Could not save your profile.";
 
 const PROFILE: ProfileRead = {
   id: "00000000-0000-0000-0000-000000000001",
@@ -163,6 +165,45 @@ describe("ProfilePage", () => {
           throwOnError: true,
         }),
       );
+    });
+
+    it("shows that the profile was saved", async () => {
+      mockNoProfile();
+      vi.mocked(putProfile).mockResolvedValue({ data: SAVED_PROFILE, error: undefined });
+      const user = userEvent.setup();
+
+      renderProfilePage();
+
+      await user.type(await screen.findByLabelText("Full name"), "Example Person");
+      await user.type(screen.getByLabelText("Headline"), "Backend Developer");
+      await user.type(screen.getByLabelText("Email"), "person@example.com");
+      await user.click(screen.getByRole("button", { name: "Save changes" }));
+
+      expect(await screen.findByText(SAVED)).toBeInTheDocument();
+      expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
+    });
+
+    it("disables the save button while saving", async () => {
+      mockNoProfile();
+      vi.mocked(putProfile).mockReturnValue(new Promise<never>(() => {}));
+
+      const user = userEvent.setup();
+      renderProfilePage();
+      await user.click(await screen.findByRole("button", { name: "Save changes" }));
+
+      await waitFor(() => expect(screen.getByRole("button", { name: "Saving..." })).toBeDisabled());
+    });
+
+    it("shows an error when saving fails", async () => {
+      mockNoProfile();
+      vi.mocked(putProfile).mockRejectedValue(new Error("Unprocessable Entity"));
+
+      renderProfilePage();
+
+      const user = userEvent.setup();
+      await user.click(await screen.findByRole("button", { name: "Save changes" }));
+      expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
+      expect(screen.queryByText(SAVED)).not.toBeInTheDocument();
     });
   });
 });
