@@ -22,19 +22,19 @@ export default function App() {
           {isPending && (
             <p className="flex items-center gap-2 text-xs text-ink-2">
               <span className="size-2 rounded-full bg-ink-3" />
-              Checking the API...
+              Connecting to the server...
             </p>
           )}
           {isError && (
             <p className="flex items-center gap-2 text-xs text-ink-2">
               <span className="size-2 rounded-full bg-error" />
-              API: unreachable. Is just dev running?
+              Server: unreachable. Is just dev running?
             </p>
           )}
           {!isPending && !isError && (
             <p className="flex items-center gap-2 text-xs text-ink-2">
               <span className="size-2 rounded-full bg-accent" />
-              API: ok
+              Server: connected
             </p>
           )}
         </header>
