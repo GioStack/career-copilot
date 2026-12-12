@@ -6,9 +6,9 @@ import { health } from "./client";
 
 vi.mock("./client");
 
-const CHECKING = "Checking the API...";
-const OK = "API: ok";
-const UNREACHABLE = "API: unreachable. Is just dev running?";
+const CHECKING = "Connecting to the server...";
+const OK = "Server: connected";
+const UNREACHABLE = "Server: unreachable. Is just dev running?";
 
 function renderApp() {
   render(
@@ -47,5 +47,13 @@ describe("App", () => {
     expect(await screen.findByText(UNREACHABLE)).toBeInTheDocument();
     expect(screen.queryByText(CHECKING)).not.toBeInTheDocument();
     expect(screen.queryByText(OK)).not.toBeInTheDocument();
+  });
+
+  it("shows the sidebar", () => {
+    vi.mocked(health).mockReturnValue(new Promise<never>(() => {}));
+
+    renderApp();
+
+    expect(screen.getByRole("navigation", { name: "Vault" })).toBeInTheDocument();
   });
 });

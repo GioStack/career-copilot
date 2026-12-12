@@ -31,9 +31,13 @@ export default function ProfilePage() {
   });
 
   return (
-    <main className="p-6">
-      <section className="mx-auto max-w-2xl rounded-2xl border border-line bg-surface p-6 shadow-sm">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">Profile</h1>
+    <main className="p-9">
+      <h1 className="text-3xl font-bold tracking-tight text-ink">Profile</h1>
+      <p className="mt-1 text-sm text-ink-2">
+        The details at the top of every CV. Write them once, the copilot adapts the wording for each
+        job.
+      </p>
+      <section className="mt-6 max-w-2xl rounded-2xl border border-line bg-surface p-6 shadow-sm">
         {isPending && (
           <>
             <p className="mt-1 text-sm text-ink-2">Loading your profile...</p>
@@ -124,7 +128,11 @@ function ProfileForm({ profile, onSave, isSaving }: ProfileFormProps) {
   }
 
   return (
-    <form aria-label="Profile" onSubmit={handleSubmit} className="mt-6 grid grid-cols-2 gap-4">
+    <form
+      aria-label="Profile"
+      onSubmit={handleSubmit}
+      className="first:mt-0 grid grid-cols-2 gap-4"
+    >
       <Field label="Full name" name="full_name" value={profile?.full_name} />
       <Field label="Headline" name="headline" value={profile?.headline} />
       <Field label="Email" name="email" type="email" value={profile?.email} />
