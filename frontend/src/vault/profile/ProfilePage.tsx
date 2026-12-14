@@ -32,42 +32,46 @@ export default function ProfilePage() {
 
   return (
     <main className="p-9">
-      <h1 className="text-3xl font-bold tracking-tight text-ink">Profile</h1>
-      <p className="mt-1 text-sm text-ink-2">
-        The details at the top of every CV. Write them once, the copilot adapts the wording for each
-        job.
-      </p>
-      <section className="mt-6 max-w-2xl rounded-2xl border border-line bg-surface p-6 shadow-sm">
-        {isPending && (
-          <>
-            <p className="mt-1 text-sm text-ink-2">Loading your profile...</p>
-            <ProfileSkeleton />
-          </>
-        )}
-        {isError && data === undefined && (
-          <p className="mt-4 rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error">
-            Could not load your profile.
-          </p>
-        )}
-        {data === null && (
-          <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent">
-            No profile yet
-          </p>
-        )}
-        {save.isSuccess && (
-          <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent">
-            Saved just now
-          </p>
-        )}
-        {save.isError && (
-          <p className="mt-4 rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error">
-            Could not save your profile.
-          </p>
-        )}
-        {data !== undefined && (
-          <ProfileForm profile={data} onSave={save.mutate} isSaving={save.isPending} />
-        )}
-      </section>
+      <div className="mx-auto max-w-6xl">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">Profile</h1>
+        <p className="mt-1 text-sm text-ink-2">
+          The details at the top of every CV. Write them once, the copilot adapts the wording for
+          each job.
+        </p>
+        <div className="mt-6 grid grid-cols-[1fr_320px] items-start gap-5">
+          <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+            {isPending && (
+              <>
+                <p className="mt-1 text-sm text-ink-2">Loading your profile...</p>
+                <ProfileSkeleton />
+              </>
+            )}
+            {isError && data === undefined && (
+              <p className="mt-4 rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error">
+                Could not load your profile.
+              </p>
+            )}
+            {data === null && (
+              <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent">
+                No profile yet
+              </p>
+            )}
+            {save.isSuccess && (
+              <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent">
+                Saved just now
+              </p>
+            )}
+            {save.isError && (
+              <p className="mt-4 rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error">
+                Could not save your profile.
+              </p>
+            )}
+            {data !== undefined && (
+              <ProfileForm profile={data} onSave={save.mutate} isSaving={save.isPending} />
+            )}
+          </section>
+        </div>
+      </div>
     </main>
   );
 }
