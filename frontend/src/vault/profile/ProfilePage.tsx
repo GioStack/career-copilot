@@ -148,7 +148,7 @@ function ProfileForm({ profile, onSave, isSaving }: ProfileFormProps) {
         <Field label="Email" name="email" type="email" value={profile?.email} />
         <Field label="Phone" name="phone" type="tel" value={profile?.phone} />
       </FormSection>
-      <FormSection title="Links" description="Your profiles and your work.">
+      <FormSection title="Links" description="Your profiles and your work." columns={3}>
         <Field label="LinkedIn URL" name="linkedin_url" type="url" value={profile?.linkedin_url} />
         <Field label="GitHub URL" name="github_url" type="url" value={profile?.github_url} />
         <Field
@@ -197,12 +197,10 @@ function FormSection({ title, description, columns = 2, children }: FormSectionP
   return (
     <div className="border-t border-line pt-6 first:border-t-0 first:pt-0">
       <h2 className="text-sm font-semibold text-ink">{title}</h2>
-      {description && (
-        <p className={`mt-3 grid gap-x-4 gap-y-3 ${columns === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-          {description}
-        </p>
-      )}
-      <div className="mt-4 grid grid-cols-2 gap-4">{children}</div>
+      {description && <p className="text-xs text-ink-3">{description}</p>}
+      <div className={`mt-3 grid gap-x-4 gap-y-3 ${columns === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+        {children}
+      </div>
     </div>
   );
 }
