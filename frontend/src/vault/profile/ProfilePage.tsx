@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { SubmitEvent } from "react";
+import type { ReactNode, SubmitEvent } from "react";
 import { getProfile, type Profile, type ProfileRead, putProfile } from "../../client";
 
 export default function ProfilePage() {
@@ -135,30 +135,44 @@ function ProfileForm({ profile, onSave, isSaving }: ProfileFormProps) {
     <form
       aria-label="Profile"
       onSubmit={handleSubmit}
-      className="first:mt-0 grid grid-cols-2 gap-4"
+      className="mt-6 flex flex-col gap-6 first:mt-0"
     >
-      <Field label="Full name" name="full_name" value={profile?.full_name} />
-      <Field label="Headline" name="headline" value={profile?.headline} />
-      <Field label="Email" name="email" type="email" value={profile?.email} />
-      <Field label="Phone" name="phone" type="tel" value={profile?.phone} />
-      <Field label="Location" name="location" value={profile?.location} />
-      <Field label="Birth date" name="birth_date" type="date" value={profile?.birth_date} />
-      <div className="col-span-2 flex flex-col gap-1.5">
-        <label htmlFor="about" className="text-xs font-medium text-ink-2">
-          About
-        </label>
-        <textarea
-          id="about"
-          name="about"
-          rows={3}
-          defaultValue={profile?.about ?? ""}
-          className="rounded-lg border border-line bg-field px-3 py-2 text-sm text-ink"
+      <FormSection title="Identity" description="How you introduce yourself.">
+        <Field label="Full name" name="full_name" value={profile?.full_name} />
+        <Field label="Headline" name="headline" value={profile?.headline} />
+        <Field label="Location" name="location" value={profile?.location} />
+        <Field label="Birth date" name="birth_date" type="date" value={profile?.birth_date} />
+      </FormSection>
+
+      <FormSection title="Contact" description="Where recruiters can reach you.">
+        <Field label="Email" name="email" type="email" value={profile?.email} />
+        <Field label="Phone" name="phone" type="tel" value={profile?.phone} />
+      </FormSection>
+      <FormSection title="Links" description="Your profiles and your work.">
+        <Field label="LinkedIn URL" name="linkedin_url" type="url" value={profile?.linkedin_url} />
+        <Field label="GitHub URL" name="github_url" type="url" value={profile?.github_url} />
+        <Field
+          label="Portfolio URL"
+          name="portfolio_url"
+          type="url"
+          value={profile?.portfolio_url}
         />
-      </div>
-      <Field label="LinkedIn URL" name="linkedin_url" type="url" value={profile?.linkedin_url} />
-      <Field label="GitHub URL" name="github_url" type="url" value={profile?.github_url} />
-      <Field label="Portfolio URL" name="portfolio_url" type="url" value={profile?.portfolio_url} />
-      <div className="col-span-2 flex justify-end">
+      </FormSection>
+      <FormSection title="About">
+        <div className="col-span-2 flex flex-col gap-1.5">
+          <label htmlFor="about" className="sr-only">
+            About
+          </label>
+          <textarea
+            id="about"
+            name="about"
+            rows={3}
+            defaultValue={profile?.about ?? ""}
+            className="rounded-lg border border-line bg-field px-3 py-2 text-sm text-ink"
+          />
+        </div>
+      </FormSection>
+      <div className="flex justify-end">
         <button
           type="submit"
           disabled={isSaving}
@@ -168,6 +182,28 @@ function ProfileForm({ profile, onSave, isSaving }: ProfileFormProps) {
         </button>
       </div>
     </form>
+  );
+}
+
+type FormSectionProps = {
+  title: string;
+  description?: string;
+  columns?: 2 | 3;
+  children: ReactNode;
+};
+
+// A titled group of fields, with a line above it except for the first one.
+function FormSection({ title, description, columns = 2, children }: FormSectionProps) {
+  return (
+    <div className="border-t border-line pt-6 first:border-t-0 first:pt-0">
+      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+      {description && (
+        <p className={`mt-3 grid gap-x-4 gap-y-3 ${columns === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+          {description}
+        </p>
+      )}
+      <div className="mt-4 grid grid-cols-2 gap-4">{children}</div>
+    </div>
   );
 }
 

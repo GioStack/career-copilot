@@ -11,6 +11,7 @@ const LOADING = "Loading your profile...";
 const EMPTY = "No profile yet";
 const SAVED = "Saved just now";
 const ERROR = "Could not load your profile.";
+const SECTIONS = ["Identity", "Contact", "Links", "About"];
 const SAVE_ERROR = "Could not save your profile.";
 
 const PROFILE: ProfileRead = {
@@ -118,6 +119,17 @@ describe("ProfilePage", () => {
       expect(screen.queryByText(LOADING)).not.toBeInTheDocument();
       expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
       expect(screen.queryByText(ERROR)).not.toBeInTheDocument();
+    });
+
+    it("groups the fields into sections", async () => {
+      vi.mocked(getProfile).mockResolvedValue({ data: PROFILE, error: undefined });
+
+      renderProfilePage();
+
+      await screen.findByRole("form", { name: "Profile" });
+      for (const title of SECTIONS) {
+        expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+      }
     });
 
     it("shows an error when the profile cannot be loaded", async () => {
