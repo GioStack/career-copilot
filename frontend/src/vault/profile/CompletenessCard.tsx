@@ -26,10 +26,11 @@ export default function CompletenessCard({ profile }: CompletenessCardProps) {
         </div>
         <div>
           <h2 className="text-sm font-semibold text-ink">Complete your profile</h2>
-          <p className="text-xs text-ink-2">These fields are still empty.</p>
         </div>
       </div>
-      <ul className="mt-4 flex flex-col gap-2">
+
+      <p className="mt-6 text-xs text-ink-2">These fields are still empty.</p>
+      <ul className="mt-2 flex flex-col gap-2">
         {missing.map((label) => (
           <li key={label} className="flex items-center gap-2 text-sm text-ink-2">
             <span className="size-1.5 rounded-full bg-ink-3" />
