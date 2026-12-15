@@ -17,27 +17,26 @@ export default function App() {
     <div className="flex min-h-screen bg-canvas">
       <Sidebar />
       <div className="flex-1">
-        <header className="flex items-center justify-between border-b border-line bg-surface px-6 py-3">
-          <span className="text-sm font-semibold tracking-tight text-ink">Career Copilot</span>
+        <div className="fixed right-5 bottom-4">
           {isPending && (
-            <p className="flex items-center gap-2 text-xs text-ink-2">
+            <p className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-2 shadow-sm">
               <span className="size-2 rounded-full bg-ink-3" />
               Connecting to the server...
             </p>
           )}
           {isError && (
-            <p className="flex items-center gap-2 text-xs text-ink-2">
+            <p className="flex items-center gap-2 rounded-full border border-error/30 bg-error-soft px-3 py-1.5 text-xs font-semibold text-error shadow-sm">
               <span className="size-2 rounded-full bg-error" />
               Server: unreachable. Is just dev running?
             </p>
           )}
           {!isPending && !isError && (
-            <p className="flex items-center gap-2 text-xs text-ink-2">
+            <p className="flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent shadow-sm">
               <span className="size-2 rounded-full bg-accent" />
               Server: connected
             </p>
           )}
-        </header>
+        </div>
         <ProfilePage />
       </div>
     </div>
