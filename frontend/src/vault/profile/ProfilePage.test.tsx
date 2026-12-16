@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { getProfile, type ProfileRead, putProfile } from "../../client";
@@ -166,6 +166,41 @@ describe("ProfilePage", () => {
 
       expect(screen.getByRole("form", { name: "Profile" })).toBeInTheDocument();
       expect(screen.queryByText(ERROR)).not.toBeInTheDocument();
+    });
+
+    it("shows the next steps", async () => {
+      vi.mocked(getProfile).mockResolvedValue({ data: PROFILE, error: undefined });
+
+      renderProfilePage();
+
+      expect(await screen.findByRole("region", { name: "Next steps" })).toBeInTheDocument();
+    });
+  });
+
+  describe("profile completeness", () => {
+    it("shows how complete the profile is and which fields are empty", async () => {
+      vi.mocked(getProfile).mockResolvedValue({ data: PROFILE, error: undefined });
+
+      renderProfilePage();
+
+      const card = await screen.findByRole("region", { name: "Profile completeness" });
+      expect(within(card).getByText("80%")).toBeInTheDocument();
+      expect(within(card).getByText("Phone")).toBeInTheDocument();
+      expect(within(card).getByText("Portfolio URL")).toBeInTheDocument();
+    });
+
+    it("says when the profile is complete", async () => {
+      vi.mocked(getProfile).mockResolvedValue({
+        data: { ...PROFILE, phone: "+30 2310 000000", portfolio_url: "https://example.com" },
+        error: undefined,
+      });
+
+      renderProfilePage();
+
+      const card = await screen.findByRole("region", { name: "Profile completeness" });
+      expect(within(card).getByText("100%")).toBeInTheDocument();
+      expect(within(card).getByText("Profile complete")).toBeInTheDocument();
+      expect(within(card).queryByText("These fields are still empty.")).not.toBeInTheDocument();
     });
   });
 

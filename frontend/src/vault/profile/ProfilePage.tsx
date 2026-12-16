@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode, SubmitEvent } from "react";
 import { getProfile, type Profile, type ProfileRead, putProfile } from "../../client";
+import CompletenessCard from "./CompletenessCard";
+import NextStepsCard from "./NextStepsCard";
 
 export default function ProfilePage() {
   const { data, isPending, isError } = useQuery({
@@ -70,6 +72,12 @@ export default function ProfilePage() {
               <ProfileForm profile={data} onSave={save.mutate} isSaving={save.isPending} />
             )}
           </section>
+          {data !== undefined && (
+            <div className="flex flex-col gap-5">
+              <CompletenessCard profile={data} />
+              <NextStepsCard />
+            </div>
+          )}
         </div>
       </div>
     </main>
