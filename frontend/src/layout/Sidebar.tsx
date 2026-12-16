@@ -31,9 +31,7 @@ const SECTIONS: Section[] = [
 export default function Sidebar() {
   return (
     <aside className="flex w-20 flex-col items-center gap-2 border-r border-line bg-surface py-5">
-      <span className="mb-6 flex size-10 items-center justify-center rounded-xl bg-ink text-base font-bold text-white">
-        C
-      </span>
+      <img src="/favicon.svg" alt="Career Copilot" className="mb-6 size-10" />
       <nav aria-label="Vault" className="flex flex-col gap-2">
         {SECTIONS.map(({ label, icon: Icon, current }) =>
           current ? (
