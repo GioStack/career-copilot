@@ -180,6 +180,20 @@ describe("ProfilePage", () => {
       expect(within(card).getByText("Phone")).toBeInTheDocument();
       expect(within(card).getByText("Portfolio URL")).toBeInTheDocument();
     });
+
+    it("says when the profile is complete", async () => {
+      vi.mocked(getProfile).mockResolvedValue({
+        data: { ...PROFILE, phone: "+30 2310 000000", portfolio_url: "https://example.com" },
+        error: undefined,
+      });
+
+      renderProfilePage();
+
+      const card = await screen.findByRole("region", { name: "Profile completeness" });
+      expect(within(card).getByText("100%")).toBeInTheDocument();
+      expect(within(card).getByText("Profile complete")).toBeInTheDocument();
+      expect(within(card).queryByText("These fields are still empty.")).not.toBeInTheDocument();
+    });
   });
 
   describe("saving the profile", () => {
