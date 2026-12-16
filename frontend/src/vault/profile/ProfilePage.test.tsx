@@ -167,6 +167,14 @@ describe("ProfilePage", () => {
       expect(screen.getByRole("form", { name: "Profile" })).toBeInTheDocument();
       expect(screen.queryByText(ERROR)).not.toBeInTheDocument();
     });
+
+    it("shows the next steps", async () => {
+      vi.mocked(getProfile).mockResolvedValue({ data: PROFILE, error: undefined });
+
+      renderProfilePage();
+
+      expect(await screen.findByRole("region", { name: "Next steps" })).toBeInTheDocument();
+    });
   });
 
   describe("profile completeness", () => {
