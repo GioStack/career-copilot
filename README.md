@@ -33,7 +33,7 @@ Solid boxes work today. Dashed boxes are next.
 
 | Works today | Coming next |
 |---|---|
-| Career Vault API: profile, skills, experience, achievements, languages, projects, education | Vault pages in the frontend |
+| Career Vault API: profile, skills, experience, achievements, languages, projects, education | The other vault pages in the frontend |
 | LLM connection for any supported provider (Pydantic AI) | CV upload that fills the vault |
 | React frontend set up (Vite, TypeScript), API under `/api` behind a proxy | **Tailoring engine**: CV, summary, cover letter |
 | Typed API client generated from the OpenAPI schema (Hey API) | Interview preparation |
@@ -42,6 +42,7 @@ Solid boxes work today. Dashed boxes are next.
 | 100+ tests on a separate test database | |
 | CI on every pull request for backend and frontend (GitHub Actions) | |
 | One command to set up, start or check everything (`just`) | |
+| Profile page: load and save, fields in sections, completeness, next steps | |
 
 ## Key decisions
 
@@ -63,14 +64,14 @@ Every decision is explained in [`docs/adr/`](docs/adr/).
 
 ```mermaid
 flowchart LR
-    A["SQLite<br/>skills API"] --> B["Profile &<br/>experience"] --> C["CI with<br/>GitHub Actions"] --> D["PostgreSQL<br/>in Docker"] --> E["Alembic<br/>migrations"] --> F["Achievements,<br/>languages, projects"] --> G["Education"] --> H["LLM connection<br/>(Pydantic AI)"] --> I["React frontend<br/>+ /api proxy"] --> K["Generated<br/>API client"]
+    A["SQLite<br/>skills API"] --> B["Profile &<br/>experience"] --> C["CI with<br/>GitHub Actions"] --> D["PostgreSQL<br/>in Docker"] --> E["Alembic<br/>migrations"] --> F["Achievements,<br/>languages, projects"] --> G["Education"] --> H["LLM connection<br/>(Pydantic AI)"] --> I["React frontend<br/>+ /api proxy"] --> K["Generated<br/>API client"] --> L["Profile<br/>page"]
 ```
 
 I started with SQLite for zero setup, then moved to PostgreSQL once the AI plans needed vector search ([ADR 0014](docs/adr/0014-use-postgresql-in-docker.md)).
 
 ## Limitations
 
-- No vault pages yet: the frontend shows a start page; use the API at `/docs`.
+- Only the profile page so far; the other vault sections are available through the API at `/docs`.
 - The LLM connection is in place, but no AI feature uses it yet.
 - Single user, no login, by design for a local app.
 
@@ -107,4 +108,4 @@ How tests are written: [`docs/testing.md`](docs/testing.md)
 
 Python 3.12 · FastAPI · Pydantic v2 · SQLAlchemy 2 · PostgreSQL · Pydantic AI · Docker Compose · uv · just · pytest · ruff · GitHub Actions
 
-React · TypeScript · Vite · Hey API · Biome · npm
+React · TypeScript · Vite · Tailwind CSS · TanStack Query · Hey API · Vitest · Testing Library · Biome · npm
