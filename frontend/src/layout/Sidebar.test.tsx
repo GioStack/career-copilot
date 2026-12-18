@@ -17,13 +17,13 @@ const ALL_SECTIONS = ["Profile", ...COMING_SOON];
 
 describe("Sidebar", () => {
   it("marks Profile as the current page", () => {
-    render(<Sidebar />);
+    render(<Sidebar serverStatus="connected" />);
 
     expect(screen.getByRole("link", { name: "Profile" })).toHaveAttribute("aria-current", "page");
   });
 
   it("disables the sections that do not have a page yet", () => {
-    render(<Sidebar />);
+    render(<Sidebar serverStatus="connected" />);
 
     for (const name of COMING_SOON) {
       expect(screen.getByRole("button", { name })).toBeDisabled();
@@ -32,7 +32,7 @@ describe("Sidebar", () => {
 
   it("opens to show the section names", async () => {
     const user = userEvent.setup();
-    render(<Sidebar />);
+    render(<Sidebar serverStatus="connected" />);
 
     for (const name of ALL_SECTIONS) {
       expect(screen.queryByText(name)).not.toBeInTheDocument();
@@ -49,13 +49,19 @@ describe("Sidebar", () => {
 
   it("stays open after a refresh", async () => {
     const user = userEvent.setup();
-    const { unmount } = render(<Sidebar />);
+    const { unmount } = render(<Sidebar serverStatus="connected" />);
     await user.click(screen.getByRole("button", { name: "Open sidebar" }));
 
     //Like reloading this page
     unmount();
-    render(<Sidebar />);
+    render(<Sidebar serverStatus="connected" />);
 
     expect(screen.getByText("Profile")).toBeInTheDocument();
+  });
+
+  it("shows the server status", () => {
+    render(<Sidebar serverStatus="unreachable" />);
+
+    expect(screen.getByText("Server: unreachable. Is just dev running?")).toBeInTheDocument();
   });
 });

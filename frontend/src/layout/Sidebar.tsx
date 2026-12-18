@@ -32,7 +32,25 @@ const SECTIONS: Section[] = [
   { label: "Languages", icon: Globe },
 ];
 
-export default function Sidebar() {
+type ServerStatus = "connecting" | "connected" | "unreachable";
+
+// The text and colours for each server status.
+const STATUS = {
+  connecting: { text: "Connecting to the server...", color: "text-ink-3", dot: "bg-ink-3" },
+  connected: { text: "Server: connected", color: "text-accent", dot: "bg-accent" },
+  unreachable: {
+    text: "Server: unreachable. Is just dev running?",
+    color: "text-error",
+    dot: "bg-error",
+  },
+};
+
+type SidebarProps = {
+  serverStatus: ServerStatus;
+};
+
+export default function Sidebar({ serverStatus }: SidebarProps) {
+  const status = STATUS[serverStatus];
   const [isOpen, setIsOpen] = useState(() => localStorage.getItem("sidebar-open") === "true");
   function toggle() {
     setIsOpen(!isOpen);
@@ -83,6 +101,16 @@ export default function Sidebar() {
         {isOpen ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}
         {isOpen && <span className="text-sm font-medium">Collapse</span>}
       </button>
+
+      <p
+        title={status.text}
+        className={`flex items-center gap-3 border-t border-line px-3 pt-3 text-xs font-semibold ${status.color}`}
+      >
+        <span className="grid size-5 shrink-0 place-items-center">
+          <span className={`size-2 rounded-full ${status.dot}`} />
+        </span>
+        <span className={isOpen ? "" : "sr-only"}>{status.text}</span>
+      </p>
     </aside>
   );
 }
