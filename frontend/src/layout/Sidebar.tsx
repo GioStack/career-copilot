@@ -42,7 +42,10 @@ export default function Sidebar() {
     <aside
       className={`flex flex-col gap-2 border-r border-line bg-surface px-4.5 py-5 ${isOpen ? "w-56" : "w-20"}`}
     >
-      <img src="/favicon.svg" alt="Career Copilot" className="mb-6 size-10" />
+      <div className="mb-6 flex items-center gap-3">
+        <img src="/favicon.svg" alt="Career Copilot" className="size-10" />
+        {isOpen && <span className="text-base font-bold text-ink">Career Copilot</span>}
+      </div>
       <nav aria-label="Vault" className="flex flex-col gap-2">
         {SECTIONS.map(({ label, icon: Icon, current }) =>
           current ? (

@@ -37,11 +37,14 @@ describe("Sidebar", () => {
     for (const name of ALL_SECTIONS) {
       expect(screen.queryByText(name)).not.toBeInTheDocument();
     }
+    expect(screen.queryByText("Career Copilot")).not.toBeInTheDocument();
+
     await user.click(screen.getByRole("button", { name: "Open sidebar" }));
 
     for (const name of ALL_SECTIONS) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
+    expect(screen.getByText("Career Copilot")).toBeInTheDocument();
   });
 
   it("stays open after a refresh", async () => {
