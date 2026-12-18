@@ -33,9 +33,15 @@ const SECTIONS: Section[] = [
 ];
 
 export default function Sidebar() {
-  const [isOpen,setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(() => localStorage.getItem("sidebar-open") === "true");
+  function toggle() {
+    setIsOpen(!isOpen);
+    localStorage.setItem("sidebar-open", String(!isOpen));
+  }
   return (
-      <aside className={`flex flex-col gap-2 border-r border-line bg-surface px-4.5 py-5 ${isOpen ? "w-56" : "w-20"}`}>
+    <aside
+      className={`flex flex-col gap-2 border-r border-line bg-surface px-4.5 py-5 ${isOpen ? "w-56" : "w-20"}`}
+    >
       <img src="/favicon.svg" alt="Career Copilot" className="mb-6 size-10" />
       <nav aria-label="Vault" className="flex flex-col gap-2">
         {SECTIONS.map(({ label, icon: Icon, current }) =>
@@ -66,13 +72,13 @@ export default function Sidebar() {
         )}
       </nav>
       <button
-       type = "button"
-       aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
-       onClick={ () => setIsOpen(!isOpen)}
-       className="mt-auto flex h-11 items-center gap-3 rounded-xl px-3 text-ink-3 hover:bg-canvas hover:text-ink"
+        type="button"
+        aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
+        onClick={toggle}
+        className="mt-auto flex h-11 items-center gap-3 rounded-xl px-3 text-ink-3 hover:bg-canvas hover:text-ink"
       >
-       {isOpen ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}
-       {isOpen && <span className="text-sm font-medium">Collapse</span>}
+        {isOpen ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}
+        {isOpen && <span className="text-sm font-medium">Collapse</span>}
       </button>
     </aside>
   );

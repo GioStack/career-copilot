@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import Sidebar from "./Sidebar";
-import userEvent from "@testing-library/user-event";
 
 const COMING_SOON = [
   "Home",
@@ -13,7 +13,7 @@ const COMING_SOON = [
   "Languages",
 ];
 
-const ALL_SECTIONS = ["Profile",...COMING_SOON];
+const ALL_SECTIONS = ["Profile", ...COMING_SOON];
 
 describe("Sidebar", () => {
   it("marks Profile as the current page", () => {
@@ -30,17 +30,29 @@ describe("Sidebar", () => {
     }
   });
 
-  it("opens to show the section names", async() => {
+  it("opens to show the section names", async () => {
     const user = userEvent.setup();
-    render(<Sidebar/>);
-    
-    for (const name of ALL_SECTIONS){
-    expect(screen.queryByText(name)).not.toBeInTheDocument();
+    render(<Sidebar />);
+
+    for (const name of ALL_SECTIONS) {
+      expect(screen.queryByText(name)).not.toBeInTheDocument();
     }
-    await user.click(screen.getByRole("button", {name: "Open sidebar"}));
-    
-    for ( const name of ALL_SECTIONS){
-    expect(screen.getByText(name)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Open sidebar" }));
+
+    for (const name of ALL_SECTIONS) {
+      expect(screen.getByText(name)).toBeInTheDocument();
     }
+  });
+
+  it("stays open after a refresh", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<Sidebar />);
+    await user.click(screen.getByRole("button", { name: "Open sidebar" }));
+
+    //Like reloading this page
+    unmount();
+    render(<Sidebar />);
+
+    expect(screen.getByText("Profile")).toBeInTheDocument();
   });
 });
