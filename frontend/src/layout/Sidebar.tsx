@@ -32,8 +32,6 @@ const SECTIONS: Section[] = [
   { label: "Languages", icon: Globe },
 ];
 
-type ServerStatus = "connecting" | "connected" | "unreachable";
-
 // The text and colours for each server status.
 const STATUS = {
   connecting: { text: "Connecting to the server...", color: "text-ink-3", dot: "bg-ink-3" },
@@ -46,7 +44,7 @@ const STATUS = {
 };
 
 type SidebarProps = {
-  serverStatus: ServerStatus;
+  serverStatus: "connecting" | "connected" | "unreachable";
 };
 
 export default function Sidebar({ serverStatus }: SidebarProps) {
