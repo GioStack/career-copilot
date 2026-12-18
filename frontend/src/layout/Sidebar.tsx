@@ -69,7 +69,7 @@ export default function Sidebar() {
        type = "button"
        aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
        onClick={ () => setIsOpen(!isOpen)}
-       className="mt-auto flex h-11 items-center gap-3 rounded-xl px-3 text-ink-3 hover:bg-canvas hover:text-in"
+       className="mt-auto flex h-11 items-center gap-3 rounded-xl px-3 text-ink-3 hover:bg-canvas hover:text-ink"
       >
        {isOpen ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}
        {isOpen && <span className="text-sm font-medium">Collapse</span>}
