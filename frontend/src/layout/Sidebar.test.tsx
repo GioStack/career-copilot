@@ -6,10 +6,10 @@ import Sidebar from "./Sidebar";
 const COMING_SOON = [
   "Home",
   "Experience",
-  "Achievements",
-  "Education",
-  "Skills",
   "Projects",
+  "Education",
+  "Certifications",
+  "Skills",
   "Languages",
 ];
 
