@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateAchievementData, CreateAchievementErrors, CreateAchievementResponses, CreateEducationData, CreateEducationErrors, CreateEducationResponses, CreateExperienceData, CreateExperienceErrors, CreateExperienceResponses, CreateLanguageData, CreateLanguageErrors, CreateLanguageResponses, CreateProjectData, CreateProjectErrors, CreateProjectResponses, CreateSkillData, CreateSkillErrors, CreateSkillResponses, DeleteAchievementData, DeleteAchievementErrors, DeleteAchievementResponses, DeleteEducationData, DeleteEducationErrors, DeleteEducationResponses, DeleteExperienceData, DeleteExperienceErrors, DeleteExperienceResponses, DeleteLanguageData, DeleteLanguageErrors, DeleteLanguageResponses, DeleteProjectData, DeleteProjectErrors, DeleteProjectResponses, DeleteSkillData, DeleteSkillErrors, DeleteSkillResponses, GetAchievementData, GetAchievementErrors, GetAchievementResponses, GetEducationData, GetEducationErrors, GetEducationResponses, GetExperienceData, GetExperienceErrors, GetExperienceResponses, GetLanguageData, GetLanguageErrors, GetLanguageResponses, GetProfileData, GetProfileResponses, GetProjectData, GetProjectErrors, GetProjectResponses, GetSkillData, GetSkillErrors, GetSkillResponses, HealthData, HealthResponses, ListAchievementsData, ListAchievementsErrors, ListAchievementsResponses, ListEducationData, ListEducationResponses, ListExperiencesData, ListExperiencesResponses, ListLanguagesData, ListLanguagesResponses, ListProjectsData, ListProjectsResponses, ListSkillsData, ListSkillsResponses, PutProfileData, PutProfileErrors, PutProfileResponses, UpdateAchievementData, UpdateAchievementErrors, UpdateAchievementResponses, UpdateEducationData, UpdateEducationErrors, UpdateEducationResponses, UpdateExperienceData, UpdateExperienceErrors, UpdateExperienceResponses, UpdateLanguageData, UpdateLanguageErrors, UpdateLanguageResponses, UpdateProjectData, UpdateProjectErrors, UpdateProjectResponses, UpdateSkillData, UpdateSkillErrors, UpdateSkillResponses } from './types.gen';
+import type { CreateAchievementData, CreateAchievementErrors, CreateAchievementResponses, CreateCertificationData, CreateCertificationErrors, CreateCertificationResponses, CreateEducationData, CreateEducationErrors, CreateEducationResponses, CreateExperienceData, CreateExperienceErrors, CreateExperienceResponses, CreateLanguageData, CreateLanguageErrors, CreateLanguageResponses, CreateProjectData, CreateProjectErrors, CreateProjectResponses, CreateSkillData, CreateSkillErrors, CreateSkillResponses, DeleteAchievementData, DeleteAchievementErrors, DeleteAchievementResponses, DeleteCertificationData, DeleteCertificationErrors, DeleteCertificationResponses, DeleteEducationData, DeleteEducationErrors, DeleteEducationResponses, DeleteExperienceData, DeleteExperienceErrors, DeleteExperienceResponses, DeleteLanguageData, DeleteLanguageErrors, DeleteLanguageResponses, DeleteProjectData, DeleteProjectErrors, DeleteProjectResponses, DeleteSkillData, DeleteSkillErrors, DeleteSkillResponses, GetAchievementData, GetAchievementErrors, GetAchievementResponses, GetCertificationData, GetCertificationErrors, GetCertificationResponses, GetEducationData, GetEducationErrors, GetEducationResponses, GetExperienceData, GetExperienceErrors, GetExperienceResponses, GetLanguageData, GetLanguageErrors, GetLanguageResponses, GetProfileData, GetProfileResponses, GetProjectData, GetProjectErrors, GetProjectResponses, GetSkillData, GetSkillErrors, GetSkillResponses, HealthData, HealthResponses, ListAchievementsData, ListAchievementsErrors, ListAchievementsResponses, ListCertificationsData, ListCertificationsResponses, ListEducationData, ListEducationResponses, ListExperiencesData, ListExperiencesResponses, ListLanguagesData, ListLanguagesResponses, ListProjectsData, ListProjectsResponses, ListSkillsData, ListSkillsResponses, PutProfileData, PutProfileErrors, PutProfileResponses, UpdateAchievementData, UpdateAchievementErrors, UpdateAchievementResponses, UpdateCertificationData, UpdateCertificationErrors, UpdateCertificationResponses, UpdateEducationData, UpdateEducationErrors, UpdateEducationResponses, UpdateExperienceData, UpdateExperienceErrors, UpdateExperienceResponses, UpdateLanguageData, UpdateLanguageErrors, UpdateLanguageResponses, UpdateProjectData, UpdateProjectErrors, UpdateProjectResponses, UpdateSkillData, UpdateSkillErrors, UpdateSkillResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -324,6 +324,55 @@ export const getEducation = <ThrowOnError extends boolean = false>(options: Opti
  */
 export const updateEducation = <ThrowOnError extends boolean = false>(options: Options<UpdateEducationData, ThrowOnError>): RequestResult<UpdateEducationResponses, UpdateEducationErrors, ThrowOnError> => (options.client ?? client).put<UpdateEducationResponses, UpdateEducationErrors, ThrowOnError>({
     url: '/api/education/{education_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List Certifications
+ *
+ * Return all certifications, newest issue date first.
+ */
+export const listCertifications = <ThrowOnError extends boolean = false>(options?: Options<ListCertificationsData, ThrowOnError>): RequestResult<ListCertificationsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListCertificationsResponses, unknown, ThrowOnError>({ url: '/api/certifications', ...options });
+
+/**
+ * Create Certification
+ *
+ * Create a certification and return it with its generated id.
+ */
+export const createCertification = <ThrowOnError extends boolean = false>(options: Options<CreateCertificationData, ThrowOnError>): RequestResult<CreateCertificationResponses, CreateCertificationErrors, ThrowOnError> => (options.client ?? client).post<CreateCertificationResponses, CreateCertificationErrors, ThrowOnError>({
+    url: '/api/certifications',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Certification
+ *
+ * Delete a certification, or 404 if it does not exist.
+ */
+export const deleteCertification = <ThrowOnError extends boolean = false>(options: Options<DeleteCertificationData, ThrowOnError>): RequestResult<DeleteCertificationResponses, DeleteCertificationErrors, ThrowOnError> => (options.client ?? client).delete<DeleteCertificationResponses, DeleteCertificationErrors, ThrowOnError>({ url: '/api/certifications/{certification_id}', ...options });
+
+/**
+ * Get Certification
+ *
+ * Return one certification by id, or 404 if it does not exist.
+ */
+export const getCertification = <ThrowOnError extends boolean = false>(options: Options<GetCertificationData, ThrowOnError>): RequestResult<GetCertificationResponses, GetCertificationErrors, ThrowOnError> => (options.client ?? client).get<GetCertificationResponses, GetCertificationErrors, ThrowOnError>({ url: '/api/certifications/{certification_id}', ...options });
+
+/**
+ * Update Certification
+ *
+ * Replace a certification's fields, or 404 if it does not exist.
+ */
+export const updateCertification = <ThrowOnError extends boolean = false>(options: Options<UpdateCertificationData, ThrowOnError>): RequestResult<UpdateCertificationResponses, UpdateCertificationErrors, ThrowOnError> => (options.client ?? client).put<UpdateCertificationResponses, UpdateCertificationErrors, ThrowOnError>({
+    url: '/api/certifications/{certification_id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
