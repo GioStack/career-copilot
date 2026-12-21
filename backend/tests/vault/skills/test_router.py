@@ -19,6 +19,13 @@ def test_create_skill_with_valid_data():
     assert "id" in data
 
 
+def test_create_skill_without_years_returns_201():
+    response = client.post("/api/skills", json={"name": "Python", "level": 3})
+
+    assert response.status_code == 201
+    assert response.json()["years"] is None
+
+
 def test_create_skill_with_level_1_returns_201():
     response = client.post("/api/skills", json={"name": "Python", "level": 1})
 
@@ -179,6 +186,12 @@ def test_update_skill_returns_404_when_not_found():
     assert update_response.json()["detail"] == "Skill not found"
 
 
+def test_update_skill_returns_422_when_id_is_invalid():
+    update_response = client.put("/api/skills/abc", json={"name": "Docker", "level": 5})
+
+    assert update_response.status_code == 422
+
+
 def test_update_skill_returns_422_when_body_is_invalid():
     create_response = client.post("/api/skills", json={"name": "Docker", "level": 3})
 
@@ -210,6 +223,12 @@ def test_delete_skill_returns_404_when_not_found():
     delete_response = client.delete(f"/api/skills/{skill_id}")
     assert delete_response.status_code == 404
     assert delete_response.json()["detail"] == "Skill not found"
+
+
+def test_delete_skill_returns_422_when_id_is_invalid():
+    delete_response = client.delete("/api/skills/abc")
+
+    assert delete_response.status_code == 422
 
 
 def test_deleted_skill_is_no_longer_found():

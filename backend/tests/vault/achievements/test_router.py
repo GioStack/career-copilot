@@ -143,6 +143,19 @@ def test_list_achievements_returns_them_in_position_order():
     ]
 
 
+def test_list_achievements_returns_empty_list_when_experience_has_none():
+    experience_response = client.post("/api/experiences", json=VALID_EXPERIENCE)
+
+    assert experience_response.status_code == 201
+
+    experience_id = experience_response.json()["id"]
+
+    get_response = client.get(f"/api/experiences/{experience_id}/achievements")
+
+    assert get_response.status_code == 200
+    assert get_response.json() == []
+
+
 def test_list_achievements_returns_only_those_of_the_experience():
     # Experience A + achievement
     first_experience_response = client.post("/api/experiences", json=VALID_EXPERIENCE)

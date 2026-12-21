@@ -129,6 +129,13 @@ def test_list_education_returns_most_recent_first():
     assert data[1]["start_date"] == older["start_date"]
 
 
+def test_list_education_returns_empty_list_when_no_education():
+    get_response = client.get("/api/education")
+
+    assert get_response.status_code == 200
+    assert get_response.json() == []
+
+
 # --- GET /education/{id} ---
 def test_get_education_by_id_returns_education():
     create_response = client.post("/api/education", json=VALID_EDUCATION)
