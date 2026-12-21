@@ -75,7 +75,7 @@ export default function ProfilePage() {
           {data !== undefined && (
             <div className="flex flex-col gap-5">
               <CompletenessCard profile={data} />
-              <NextStepsCard />
+              <NextStepsCard profile={data} />
             </div>
           )}
         </div>
