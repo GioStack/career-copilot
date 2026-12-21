@@ -30,14 +30,34 @@ Test data is fake: `example.com` emails, "Example Co" companies.
 - **Success:** the expected status and the fields in *Which fields to check* below.
 - **Not found:** `404`, and the `detail` message, so it is our 404 and not the framework's.
 - **Invalid id:** `422` for an id that is not a UUID (e.g. `/experiences/abc`).
-- **Invalid body:** one `422` test per validation rule, on POST.
+- **Invalid body:** one `422` test per validation rule, on POST:
+  an empty value for every required text field, and a missing value for every required field
+  that has no other rule.
   PUT uses the same schema, so one invalid-body test is enough there.
 - **Boundaries:** both the valid limits (e.g. `level` 1 and 5) and the invalid ones (0 and 6+).
 - **List:** one test that creates two items and checks both are returned.
   If the list is sorted, the items are created in the wrong order and the test checks the order.
+  One more test checks that an empty table returns `[]`.
 - **PUT replaces:** an optional field that is not sent becomes `null`.
 - **Changes are saved:** PUT and DELETE are checked with a separate GET in the same test.
   POST is checked by the GET tests.
+
+### Checklist for a CRUD resource
+Every vault resource has these tests, so the test files stay alike:
+
+| Endpoint | Tests |
+|---|---|
+| POST | valid data · without optional fields · one `422` per validation rule · boundaries |
+| GET list | items returned (in order, if sorted) · empty list |
+| GET one | found · `404` · invalid id |
+| PUT | updated and saved · optional field cleared when not sent · `404` · invalid id · invalid body |
+| DELETE | `204` with an empty body, then `404` from a GET · `404` · invalid id |
+
+Exceptions:
+- **Profile** is a single resource with GET and PUT only (ADR 0010).
+- **Languages** and **achievements** have no optional fields, so they skip the optional-field tests.
+- **Achievements** belong to an experience: the list and create tests also cover an experience
+  that does not exist.
 
 ## Which fields to check
 - **Create with valid data:** every field that was sent, compared with what was sent.

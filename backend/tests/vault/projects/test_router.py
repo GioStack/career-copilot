@@ -116,6 +116,13 @@ def test_list_projects_returns_created_projects():
     assert [project["name"] for project in get_response.json()] == [VALID_PROJECT["name"]]
 
 
+def test_list_projects_returns_empty_list_when_no_projects():
+    get_response = client.get("/api/projects")
+
+    assert get_response.status_code == 200
+    assert get_response.json() == []
+
+
 # --- GET /projects/{project_id} ---
 def test_get_project_returns_200():
     create_response = client.post("/api/projects", json=VALID_PROJECT)

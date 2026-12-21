@@ -62,6 +62,13 @@ def test_list_languages_returns_created_languages():
     assert [language["name"] for language in get_response.json()] == [VALID_LANGUAGE["name"]]
 
 
+def test_list_languages_returns_empty_list_when_no_languages():
+    get_response = client.get("/api/languages")
+
+    assert get_response.status_code == 200
+    assert get_response.json() == []
+
+
 # --- GET /languages/{language_id} ---
 def test_get_language_returns_200():
     create_response = client.post("/api/languages", json=VALID_LANGUAGE)

@@ -56,6 +56,12 @@ def test_create_experience_with_empty_title_returns_422():
     assert create_response.status_code == 422
 
 
+def test_create_experience_with_empty_company_returns_422():
+    create_response = client.post("/api/experiences", json={**VALID_EXPERIENCE, "company": ""})
+
+    assert create_response.status_code == 422
+
+
 def test_create_experience_without_start_date_returns_422():
     experience = VALID_EXPERIENCE.copy()
     del experience["start_date"]
