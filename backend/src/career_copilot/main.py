@@ -1,6 +1,7 @@
 from fastapi import APIRouter, FastAPI
 from fastapi.routing import APIRoute
 
+from career_copilot.job_postings.router import router as job_postings_router
 from career_copilot.vault.achievements.router import router as achievements_router
 from career_copilot.vault.certifications.router import router as certifications_router
 from career_copilot.vault.education.router import router as education_router
@@ -19,6 +20,7 @@ api_router.include_router(languages_router)
 api_router.include_router(projects_router)
 api_router.include_router(education_router)
 api_router.include_router(certifications_router)
+api_router.include_router(job_postings_router)
 
 
 @api_router.get("/health")
