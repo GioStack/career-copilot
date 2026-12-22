@@ -18,6 +18,7 @@ REQUIREMENTS = {
     "required": ["Python"],
     "preferred": ["Docker"],
     "responsibilities": ["Build REST APIs"],
+    "keywords": ["Python", "Docker", "REST"],
 }
 
 
@@ -87,3 +88,9 @@ def test_analyze_job_posting_returns_502_when_the_llm_fails(failing_llm):
 
     assert response.status_code == 502
     assert response.json()["detail"] == "The LLM did not answer"
+
+
+def test_analyze_job_posting_logs_why_the_llm_failed(failing_llm, caplog):
+    client.post("/api/job-postings/analyze", json=POSTING)
+
+    assert "The LLM call failed: status_code: 500" in caplog.text

@@ -15,3 +15,7 @@ class JobRequirements(BaseModel):
     required: list[str] = Field(description="Requirements a candidate must have")
     preferred: list[str] = Field(description="Requirements that are a plus but not needed")
     responsibilities: list[str] = Field(description="What the person will do in the job")
+    keywords: list[str] = Field(
+        description="Every technology, tool, method and field of knowledge named anywhere in the "
+        "posting, one name in each item, for example AWS, Agile or Budgeting"
+    )

@@ -1,3 +1,4 @@
+import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -7,6 +8,8 @@ from pydantic_ai.models import Model
 from career_copilot.job_postings.agent import job_posting_agent
 from career_copilot.job_postings.schemas import JobPosting, JobRequirements
 from career_copilot.llm.model import LLMNotConfiguredError, get_model
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/job-postings", tags=["job postings"])
 
@@ -27,5 +30,7 @@ async def analyze_job_posting(
     try:
         result = await job_posting_agent.run(job_posting.text, model=llm)
     except AgentRunError as error:
+        # The client gets a short message; the reason, e.g. a wrong key, is for the terminal.
+        logger.error("The LLM call failed: %s", error)
         raise HTTPException(status_code=502, detail="The LLM did not answer") from error
     return result.output
