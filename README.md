@@ -14,17 +14,18 @@ Job seekers rewrite the same experience for every application. The facts stay th
 
 ```mermaid
 flowchart LR
-    A["Your career data<br/>profile, skills, experience,<br/>achievements, languages,<br/>projects, education"] --> B[("Career Vault<br/>PostgreSQL")]
-    J["Job posting"] --> C["LLM<br/>your own API key"]
-    B --> C
-    C --> D["Tailored CV"]
-    C --> E["Summary"]
-    C --> F["Cover letter"]
+    A["Your career data<br/>profile, skills, experience,<br/>achievements, languages,<br/>projects, education,<br/>certifications"] --> B[("Career Vault<br/>PostgreSQL")]
+    J["Job posting"] --> C["LLM<br/>your own API key"] --> R["What the<br/>job asks for"]
+    B --> T["Tailoring"]
+    R --> T
+    T --> D["Tailored CV"]
+    T --> E["Summary"]
+    T --> F["Cover letter"]
 
     classDef done fill:#0F172A,stroke:#14B8A6,color:#fff
     classDef next fill:#fff,stroke:#94A3B8,color:#334155,stroke-dasharray: 5 5
-    class A,B done
-    class J,C,D,E,F next
+    class A,B,J,C,R done
+    class T,D,E,F next
 ```
 
 Solid boxes work today. Dashed boxes are next.
@@ -33,7 +34,7 @@ Solid boxes work today. Dashed boxes are next.
 
 | Works today | Coming next |
 |---|---|
-| Career Vault API: profile, skills, experience, achievements, languages, projects, education | The other vault pages in the frontend |
+| Career Vault API: profile, skills, experience, achievements, languages, projects, education, certifications | The other vault pages in the frontend |
 | LLM connection for any supported provider (Pydantic AI) | CV upload that fills the vault |
 | React frontend set up (Vite, TypeScript), API under `/api` behind a proxy | **Tailoring engine**: CV, summary, cover letter |
 | Typed API client generated from the OpenAPI schema (Hey API) | Interview preparation |
@@ -43,6 +44,7 @@ Solid boxes work today. Dashed boxes are next.
 | CI on every pull request for backend and frontend (GitHub Actions) | |
 | One command to set up, start or check everything (`just`) | |
 | Profile page: load and save, fields in sections, completeness, next steps | |
+| Job posting analysis (AI): requirements, responsibilities and keywords as structured data | |
 
 ## Key decisions
 
@@ -64,7 +66,7 @@ Every decision is explained in [`docs/adr/`](docs/adr/).
 
 ```mermaid
 flowchart LR
-    A["SQLite<br/>skills API"] --> B["Profile &<br/>experience"] --> C["CI with<br/>GitHub Actions"] --> D["PostgreSQL<br/>in Docker"] --> E["Alembic<br/>migrations"] --> F["Achievements,<br/>languages, projects"] --> G["Education"] --> H["LLM connection<br/>(Pydantic AI)"] --> I["React frontend<br/>+ /api proxy"] --> K["Generated<br/>API client"] --> L["Profile<br/>page"]
+    A["SQLite<br/>skills API"] --> B["Profile &<br/>experience"] --> C["CI with<br/>GitHub Actions"] --> D["PostgreSQL<br/>in Docker"] --> E["Alembic<br/>migrations"] --> F["Achievements,<br/>languages, projects"] --> G["Education"] --> H["LLM connection<br/>(Pydantic AI)"] --> I["React frontend<br/>+ /api proxy"] --> K["Generated<br/>API client"] --> L["Profile<br/>page"] --> M["Job posting<br/>analysis (AI)"]
 ```
 
 I started with SQLite for zero setup, then moved to PostgreSQL once the AI plans needed vector search ([ADR 0014](docs/adr/0014-use-postgresql-in-docker.md)).
@@ -72,7 +74,7 @@ I started with SQLite for zero setup, then moved to PostgreSQL once the AI plans
 ## Limitations
 
 - Only the profile page so far; the other vault sections are available through the API at `/docs`.
-- The LLM connection is in place, but no AI feature uses it yet.
+- The only AI feature so far is reading a job posting, through the API. It does not write a CV yet, and its answers can differ a little from run to run.
 - Single user, no login, by design for a local app.
 
 ## Run it locally
@@ -97,7 +99,7 @@ Before a commit:
 
 ```bash
 just check          # lint, format and test the backend
-just web-check      # lint, format and build the frontend
+just web-check      # lint, format, test and build the frontend
 ```
 
 Run `just` to list all commands.
